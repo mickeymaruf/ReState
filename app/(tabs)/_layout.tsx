@@ -1,35 +1,51 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import icons from "@/constants/icons";
+import { Tabs } from "expo-router";
+import React from "react";
+import { Image, View } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const TabIcon = ({ focused, size, icon }) => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <View className="flex-1">
+      <Image source={icon} className="size-6" resizeMode="cover" />
+    </View>
+  );
+};
+
+const TabsLayout = () => {
+  return (
+    <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ focused, size }) => (
+            <TabIcon focused={focused} size={size} icon={icons.home} />
+          ),
+          tabBarStyle: { height: 120 },
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Explore",
+          tabBarIcon: ({ focused, size }) => (
+            <TabIcon focused={focused} size={size} icon={icons.search} />
+          ),
+          tabBarStyle: { height: 120 },
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ focused, size }) => (
+            <TabIcon focused={focused} size={size} icon={icons.person} />
+          ),
+          tabBarStyle: { height: 120 },
         }}
       />
     </Tabs>
   );
-}
+};
+
+export default TabsLayout;
