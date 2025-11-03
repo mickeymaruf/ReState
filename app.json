@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "realstate-app",
+    "name": "Real State",
     "slug": "realstate-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -31,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/icon.png",
+          "image": "./assets/images/splash.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",

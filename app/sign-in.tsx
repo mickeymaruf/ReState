@@ -1,11 +1,43 @@
+import icons from "@/constants/icons";
+import images from "@/constants/images";
 import React from "react";
-import { Text, View } from "react-native";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const SignIn = () => {
+  const handleLogin = () => {};
+
   return (
-    <View>
-      <Text>SignIn</Text>
-    </View>
+    <SafeAreaView className="bg-white flex-1">
+      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}>
+        <View className="w-[95%] h-[600px] mx-auto mt-12">
+          <Image
+            source={images.onboarding}
+            className="w-full h-full"
+            resizeMode="contain"
+          />
+        </View>
+        <View className="px-10">
+          <Text className="text-center text-base font-rubik uppercase text-black-200">
+            Welcome to Real Scout
+          </Text>
+          <Text className="text-center text-3xl font-rubik-bold text-black-300 mt-5">
+            Let’s get you closer {"\n"}
+            to <Text className="text-primary-300">your ideal home</Text>
+          </Text>
+          <Text className="text-center text-base font-rubik text-black-200 mt-8">
+            Login to Real Scout with Google
+          </Text>
+          <TouchableOpacity
+            onPress={handleLogin}
+            className="p-5 rounded-full flex-row gap-2 justify-center items-center bg-primary-100 mt-8"
+          >
+            <Image source={icons.google} className="size-6" />
+            <Text className="font-rubik-medium">Sign Up with Google</Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
