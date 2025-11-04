@@ -19,8 +19,6 @@ const SignIn = () => {
 
   if (!loading && isLoggedIn) return <Redirect href="/" />;
 
-  console.log(user);
-
   const handleLogin = async () => {
     const result = await login();
 

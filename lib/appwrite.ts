@@ -66,7 +66,7 @@ export async function getCurrentUser() {
     const result = await account.get();
 
     if (result.$id) {
-      const userAvatar = avatar.getInitials(result.name);
+      const userAvatar = avatar.getInitialsURL(result.name);
 
       return {
         ...result,
