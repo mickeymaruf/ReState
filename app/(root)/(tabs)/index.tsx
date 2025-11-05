@@ -46,7 +46,6 @@ const Home = () => {
     });
   }, [query, filter]);
 
-  console.log(filter);
 
   return (
     <SafeAreaView className="bg-white flex-1">

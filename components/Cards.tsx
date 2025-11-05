@@ -82,7 +82,7 @@ export const Card = ({
 
         <View className="w-full flex flex-row items-center justify-between">
           <Text className="text-lg font-rubik-bold text-primary-300">
-            {price}
+            $ {price}
           </Text>
           <Image
             source={icons.heart}
