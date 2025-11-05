@@ -69,8 +69,8 @@ const Profile = () => {
         <View className="flex-row items-center justify-between">
           <Text className="text-2xl font-rubik-semibold">Profile</Text>
           <View className="relative">
-            <Image source={icons.bell} className="size-6" resizeMode="cover" />
-            <View className="absolute top-0 right-0 w-2.5 h-2.5 bg-primary-300 rounded-full" />
+            <Image source={icons.bell} className="size-7" resizeMode="cover" />
+            <View className="absolute top-0 right-0.5 w-2.5 h-2.5 bg-primary-300 rounded-full" />
           </View>
         </View>
 
