@@ -1,12 +1,20 @@
 import icons from "@/constants/icons";
+import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { Image, TextInput, TouchableOpacity, View } from "react-native";
+import { useDebouncedCallback } from "use-debounce";
 
 const Search = () => {
-  const [search, setSearch] = useState("");
+  const { query } = useLocalSearchParams<{ query: string }>();
+  const [search, setSearch] = useState(query);
+
+  const debounced = useDebouncedCallback((text: string) => {
+    router.setParams({ query: text });
+  }, 500);
 
   const handleSearch = (text: string) => {
     setSearch(text);
+    debounced(text);
   };
 
   return (
@@ -21,7 +29,7 @@ const Search = () => {
         value={search}
         onChangeText={handleSearch}
         placeholder="Search something"
-        className="w- font-rubik text-black-300"
+        className="flex-1 font-rubik text-black-300"
       />
       <TouchableOpacity className="ml-auto">
         <Image

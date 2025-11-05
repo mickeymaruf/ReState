@@ -2,27 +2,18 @@ import icons from "@/constants/icons";
 import images from "@/constants/images";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Models } from "react-native-appwrite";
 
 interface Props {
-  title: string;
-  location: string;
-  price: string;
-  rating: number;
-  image: any;
-  category: string;
+  item: Models.Document;
 }
 
 export const FeaturedCard = ({
-  title,
-  location,
-  price,
-  rating,
-  image,
-  category,
+  item: { name, address, price, rating, image },
 }: Props) => {
   return (
     <TouchableOpacity className="w-80 h-[400px] relative">
-      <Image source={image} className="size-full rounded-3xl" />
+      <Image source={{ uri: image }} className="size-full rounded-3xl" />
 
       <Image
         source={images.cardGradient}
@@ -44,15 +35,15 @@ export const FeaturedCard = ({
           className="text-xl font-rubik-extrabold text-white"
           numberOfLines={1}
         >
-          {title}
+          {name}
         </Text>
         <Text className="text-base font-rubik text-white" numberOfLines={1}>
-          {location}
+          {address}
         </Text>
 
         <View className="flex flex-row items-center justify-between w-full">
           <Text className="text-xl font-rubik-extrabold text-white">
-            {price}
+            $ {price}
           </Text>
           <Image source={icons.heart} className="size-5" />
         </View>
@@ -62,19 +53,14 @@ export const FeaturedCard = ({
 };
 
 export const Card = ({
-  title,
-  location,
-  price,
-  rating,
-  image,
-  category,
+  item: { name, address, price, rating, image },
 }: Props) => {
   return (
     <TouchableOpacity
       className="flex-1 w-full relative p-4 shadow-lg shadow-black-100/70 bg-white"
       style={{ borderRadius: 15 }}
     >
-      <Image source={image} className="w-full h-40 rounded-3xl" />
+      <Image source={{ uri: image }} className="w-full h-40 rounded-3xl" />
 
       <View
         className="flex flex-row items-center bg-white/90 px-3 py-1.5 absolute top-7 right-7"
@@ -88,10 +74,10 @@ export const Card = ({
 
       <View className="mt-4 flex flex-col items-start gap-y-1.5">
         <Text className="text-xl font-rubik-extrabold" numberOfLines={1}>
-          {title}
+          {name}
         </Text>
         <Text className="text-base font-rubik" numberOfLines={1}>
-          {location}
+          {address}
         </Text>
 
         <View className="w-full flex flex-row items-center justify-between">

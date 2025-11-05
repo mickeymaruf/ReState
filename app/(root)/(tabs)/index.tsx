@@ -1,24 +1,60 @@
 import { Card, FeaturedCard } from "@/components/Cards";
-import Filter from "@/components/Filter";
+import Filters from "@/components/Filters";
+import NoResult from "@/components/NoResult";
 import Search from "@/components/Search";
-import { cards, featuredCards } from "@/constants/data";
 import icons from "@/constants/icons";
+import { getLatestProperties, getProperties } from "@/lib/appwrite";
 import { useGlobalContext } from "@/lib/global-provider";
-import { Link } from "expo-router";
-import React from "react";
-import { FlatList, Image, Text, View } from "react-native";
+import { useAppwrite } from "@/lib/useAppwrite";
+import { useLocalSearchParams } from "expo-router";
+import React, { useEffect } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Home = () => {
   const { user } = useGlobalContext();
+  const { query, filter } = useLocalSearchParams<{
+    query: string;
+    filter: string;
+  }>();
+
+  const { data: latestPrperties = [] } = useAppwrite({
+    fn: getLatestProperties,
+  });
+
+  const {
+    data: properties,
+    loading,
+    refetch,
+  } = useAppwrite({
+    fn: getProperties,
+    params: { filter, query, limit: 6 },
+  });
+
+  useEffect(() => {
+    refetch({
+      filter,
+      query,
+      limit: 6,
+    });
+  }, [query, filter]);
+
+  console.log(filter);
 
   return (
     <SafeAreaView className="bg-white flex-1">
       <FlatList
         numColumns={2}
-        data={cards}
-        renderItem={({ item }) => <Card {...item} />}
-        keyExtractor={(item) => item.title}
+        data={properties}
+        renderItem={({ item }) => <Card item={item} />}
+        keyExtractor={(item) => item.$id}
         ListHeaderComponent={
           <View className="mt-5">
             <View className="px-7 flex-row items-center justify-between">
@@ -49,43 +85,51 @@ const Home = () => {
             <View className="px-7 mt-6">
               <Search />
             </View>
-            <View className="mt-8">
-              <View className="px-7 flex-row justify-between items-center">
-                <Text className="text-xl font-rubik-semibold">Featured</Text>
-                <Link
-                  href="/"
-                  className="text-lg font-rubik-semibold text-primary-300"
-                >
-                  See All
-                </Link>
-              </View>
 
-              <FlatList
-                horizontal
-                data={featuredCards}
-                renderItem={({ item }) => <FeaturedCard {...item} />}
-                keyExtractor={(item) => item.title}
-                contentContainerClassName="mt-5 gap-5 px-7"
-                showsHorizontalScrollIndicator={false}
-                bounces={false}
-              />
-            </View>
-            <View className="mt-14">
+            {latestPrperties?.length > 0 && (
+              <View className="mt-8 mb-6">
+                <View className="px-7 flex-row justify-between items-center">
+                  <Text className="text-xl font-rubik-semibold">Featured</Text>
+                  <TouchableOpacity>
+                    <Text className="text-lg font-rubik-semibold text-primary-300">
+                      See All
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                <FlatList
+                  horizontal
+                  data={latestPrperties}
+                  renderItem={({ item }) => <FeaturedCard item={item} />}
+                  keyExtractor={(item) => item.$id}
+                  contentContainerClassName="mt-5 gap-5 px-7"
+                  showsHorizontalScrollIndicator={false}
+                  bounces={false}
+                />
+              </View>
+            )}
+            <View className="mt-8">
               <View className="px-7 flex-row justify-between items-center">
                 <Text className="text-xl font-rubik-semibold">
                   Our Recommendation
                 </Text>
-                <Link
-                  href="/"
-                  className="text-lg font-rubik-semibold text-primary-300"
-                >
-                  See All
-                </Link>
+                <TouchableOpacity>
+                  <Text className="text-lg font-rubik-semibold text-primary-300">
+                    See All
+                  </Text>
+                </TouchableOpacity>
               </View>
 
-              <Filter />
+              <Filters />
             </View>
           </View>
+        }
+        ListEmptyComponent={
+          loading ? (
+            <ActivityIndicator size="large" className="text-primary-300 mt-5" />
+          ) : (
+            <NoResult />
+          )
         }
         contentContainerClassName="mt-5 gap-4 pb-36"
         columnWrapperClassName="flex gap-5 px-7"
